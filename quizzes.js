@@ -1,0 +1,80 @@
+// ============ QuizBlast built-in quizzes ============
+// Each question: text, answers[4], correct (index), time (seconds), fact (shown on reveal)
+
+const BUILTIN_QUIZZES = [
+  {
+    id: "general",
+    title: "General Knowledge",
+    emoji: "🧠",
+    questions: [
+      { text: "How many continents are there on Earth?", answers: ["5", "6", "7", "8"], correct: 2, time: 15, fact: "Asia, Africa, North America, South America, Antarctica, Europe, and Australia." },
+      { text: "Which planet is known as the Red Planet?", answers: ["Venus", "Mars", "Jupiter", "Mercury"], correct: 1, time: 15, fact: "Mars looks red because of iron oxide (rust) covering its surface." },
+      { text: "What is the largest ocean on Earth?", answers: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: 3, time: 15, fact: "The Pacific covers about a third of the Earth's surface." },
+      { text: "How many sides does a hexagon have?", answers: ["5", "6", "7", "8"], correct: 1, time: 10, fact: "Honeycomb cells are hexagons — a super-efficient shape!" },
+      { text: "Which animal is the tallest in the world?", answers: ["Elephant", "Giraffe", "Ostrich", "Polar bear"], correct: 1, time: 15, fact: "Giraffes can grow up to about 5.5 metres tall." },
+      { text: "What gas do humans need to breathe in to survive?", answers: ["Carbon dioxide", "Nitrogen", "Oxygen", "Helium"], correct: 2, time: 10, fact: "Air is mostly nitrogen, but it's the ~21% oxygen we depend on." },
+      { text: "Which instrument has 88 keys?", answers: ["Guitar", "Violin", "Piano", "Trumpet"], correct: 2, time: 15, fact: "A standard piano has 52 white keys and 36 black keys." },
+      { text: "What is the capital of Japan?", answers: ["Osaka", "Kyoto", "Tokyo", "Nagoya"], correct: 2, time: 15, fact: "Kyoto was the capital for over 1,000 years before Tokyo." },
+    ],
+  },
+  {
+    id: "math",
+    title: "Math Sprint",
+    emoji: "➗",
+    questions: [
+      { text: "What is 7 × 8?", answers: ["54", "56", "58", "64"], correct: 1, time: 10, fact: "A classic times-table trip-up. 7×8 = 56!" },
+      { text: "What is 144 ÷ 12?", answers: ["10", "11", "12", "14"], correct: 2, time: 10, fact: "144 is 12 squared, so 144 ÷ 12 = 12." },
+      { text: "What is 15% of 200?", answers: ["20", "25", "30", "35"], correct: 2, time: 15, fact: "10% of 200 is 20, plus half of that (10) makes 30." },
+      { text: "Which number is prime?", answers: ["21", "27", "29", "33"], correct: 2, time: 15, fact: "29 has no divisors other than 1 and itself." },
+      { text: "What is the next number: 2, 4, 8, 16, …?", answers: ["18", "24", "30", "32"], correct: 3, time: 15, fact: "Each number doubles — it's the powers of 2." },
+      { text: "A triangle's angles always add up to…?", answers: ["90°", "180°", "270°", "360°"], correct: 1, time: 10, fact: "In flat (Euclidean) geometry, always exactly 180°." },
+      { text: "What is 9²?", answers: ["18", "72", "81", "99"], correct: 2, time: 10, fact: "Squaring means multiplying a number by itself: 9 × 9 = 81." },
+      { text: "If a pizza is cut into 8 slices and you eat 2, what fraction is left?", answers: ["1/4", "1/2", "2/3", "3/4"], correct: 3, time: 20, fact: "6 of 8 slices remain: 6/8 simplifies to 3/4." },
+    ],
+  },
+  {
+    id: "science",
+    title: "Science Lab",
+    emoji: "🔬",
+    questions: [
+      { text: "What is H₂O more commonly known as?", answers: ["Salt", "Water", "Hydrogen", "Oxygen"], correct: 1, time: 10, fact: "Two hydrogen atoms + one oxygen atom = one water molecule." },
+      { text: "What force pulls objects toward the Earth?", answers: ["Magnetism", "Friction", "Gravity", "Inertia"], correct: 2, time: 10, fact: "Gravity is why apples fall — and why the Moon orbits us." },
+      { text: "Which part of the plant makes food using sunlight?", answers: ["Roots", "Stem", "Flower", "Leaves"], correct: 3, time: 15, fact: "Leaves use chlorophyll for photosynthesis." },
+      { text: "What is the center of an atom called?", answers: ["Electron", "Nucleus", "Proton", "Shell"], correct: 1, time: 15, fact: "The nucleus holds protons and neutrons; electrons orbit it." },
+      { text: "At what temperature does water boil at sea level?", answers: ["80°C", "90°C", "100°C", "120°C"], correct: 2, time: 15, fact: "At higher altitudes, water boils at lower temperatures." },
+      { text: "Which of these is NOT a state of matter?", answers: ["Solid", "Liquid", "Energy", "Gas"], correct: 2, time: 15, fact: "Energy is a property, not a state. (Plasma is the famous 4th state!)" },
+      { text: "What do bees collect from flowers?", answers: ["Water", "Nectar", "Seeds", "Leaves"], correct: 1, time: 10, fact: "Bees turn nectar into honey back at the hive." },
+      { text: "How long does Earth take to orbit the Sun?", answers: ["1 day", "1 month", "1 year", "10 years"], correct: 2, time: 10, fact: "About 365.25 days — the extra quarter-day gives us leap years." },
+    ],
+  },
+  {
+    id: "geography",
+    title: "World Explorer",
+    emoji: "🌍",
+    questions: [
+      { text: "Which is the longest river in the world?", answers: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1, time: 15, fact: "The Nile runs about 6,650 km — though the Amazon carries far more water." },
+      { text: "Mount Everest sits on the border of Nepal and…?", answers: ["India", "Bhutan", "China", "Pakistan"], correct: 2, time: 15, fact: "Its peak is about 8,849 metres above sea level." },
+      { text: "Which country is shaped like a boot?", answers: ["Spain", "Greece", "Portugal", "Italy"], correct: 3, time: 10, fact: "The 'toe' of Italy's boot kicks the island of Sicily." },
+      { text: "What is the largest desert in the world?", answers: ["Sahara", "Gobi", "Antarctic Desert", "Arabian"], correct: 2, time: 20, fact: "Deserts are defined by dryness, not heat — Antarctica qualifies!" },
+      { text: "Which continent has the most countries?", answers: ["Asia", "Europe", "Africa", "South America"], correct: 2, time: 15, fact: "Africa has 54 recognized countries." },
+      { text: "The Great Barrier Reef is off the coast of which country?", answers: ["Brazil", "Australia", "Mexico", "Indonesia"], correct: 1, time: 15, fact: "It's the largest living structure on Earth — visible from space." },
+      { text: "Which city is known as the Big Apple?", answers: ["Los Angeles", "Chicago", "New York City", "Boston"], correct: 2, time: 10, fact: "The nickname was popularized by 1920s sports writers." },
+      { text: "What is the smallest country in the world?", answers: ["Monaco", "Malta", "San Marino", "Vatican City"], correct: 3, time: 15, fact: "Vatican City is about 0.49 km² — smaller than many parks." },
+    ],
+  },
+  {
+    id: "coding",
+    title: "Code Cadet",
+    emoji: "💻",
+    questions: [
+      { text: "What does HTML stand for?", answers: ["HyperText Markup Language", "HighTech Modern Language", "HyperTransfer Markup Language", "Home Tool Markup Language"], correct: 0, time: 15, fact: "HTML structures a web page; CSS styles it; JS makes it interactive." },
+      { text: "Which symbol starts a comment in JavaScript?", answers: ["<!--", "#", "//", "**"], correct: 2, time: 10, fact: "Use // for one line, or /* … */ for blocks." },
+      { text: "What does a loop do?", answers: ["Stores data", "Repeats code", "Styles a page", "Sends email"], correct: 1, time: 10, fact: "for and while loops repeat work so you don't have to." },
+      { text: "In binary, what does 101 equal in decimal?", answers: ["3", "4", "5", "101"], correct: 2, time: 20, fact: "1×4 + 0×2 + 1×1 = 5." },
+      { text: "Which of these is a programming language?", answers: ["Python", "Cobra", "Viper", "Anaconda"], correct: 0, time: 10, fact: "Python is named after Monty Python, not the snake!" },
+      { text: "What does 'bug' mean in programming?", answers: ["A feature", "An error in code", "A virus", "A fast function"], correct: 1, time: 10, fact: "In 1947, engineers found an actual moth stuck in a computer relay." },
+      { text: "What does CSS control on a website?", answers: ["Logic", "Database", "Styling", "Networking"], correct: 2, time: 10, fact: "CSS = Cascading Style Sheets: colors, layout, fonts and more." },
+      { text: "Which data structure works First-In, First-Out?", answers: ["Stack", "Queue", "Tree", "Graph"], correct: 1, time: 15, fact: "A queue is like a line at a shop; a stack is like a pile of plates." },
+    ],
+  },
+];

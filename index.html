@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizBlast — Make Learning Fun!</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ HOME SCREEN ============ -->
+    <section id="screen-home" class="screen active">
+      <div class="home-hero">
+        <h1 class="logo">Quiz<span>Blast!</span></h1>
+        <p class="tagline">Learn anything. Race the clock. Beat your best.</p>
+        <div class="home-buttons">
+          <button class="btn btn-primary btn-big" data-action="show-quizzes">▶ Play a Quiz</button>
+          <button class="btn btn-secondary btn-big" data-action="show-builder">✏ Create a Quiz</button>
+          <button class="btn btn-ghost btn-big" data-action="show-scores">🏆 High Scores</button>
+        </div>
+      </div>
+      <div class="floating-shapes" aria-hidden="true">
+        <div class="shape s-triangle"></div>
+        <div class="shape s-diamond"></div>
+        <div class="shape s-circle"></div>
+        <div class="shape s-square"></div>
+        <div class="shape s-triangle small"></div>
+        <div class="shape s-circle small"></div>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ SELECT ============ -->
+    <section id="screen-select" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-back" data-action="go-home">← Back</button>
+        <h2>Pick a Quiz</h2>
+      </header>
+      <div id="quiz-list" class="quiz-grid"></div>
+    </section>
+
+    <!-- ============ LOBBY / NICKNAME ============ -->
+    <section id="screen-lobby" class="screen">
+      <div class="lobby-card">
+        <h2 id="lobby-quiz-title">Quiz Title</h2>
+        <p id="lobby-quiz-meta" class="lobby-meta"></p>
+        <label for="nickname" class="lobby-label">Enter your nickname</label>
+        <input id="nickname" type="text" maxlength="16" placeholder="e.g. BrainStorm42" autocomplete="off" />
+        <div class="lobby-buttons">
+          <button class="btn btn-primary btn-big" data-action="start-game">Start! 🚀</button>
+          <button class="btn btn-ghost" data-action="show-quizzes">Choose another quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section id="screen-game" class="screen">
+      <header class="game-header">
+        <div class="game-progress" id="game-progress">Q 1/10</div>
+        <div class="game-streak" id="game-streak"></div>
+        <div class="game-score" id="game-score">0</div>
+      </header>
+
+      <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+
+      <div class="question-area">
+        <div class="get-ready" id="get-ready">Get Ready…</div>
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="timer-big" id="timer-big"></div>
+      </div>
+
+      <div class="answers-grid" id="answers-grid">
+        <button class="answer answer-0"><span class="answer-shape">▲</span><span class="answer-label"></span></button>
+        <button class="answer answer-1"><span class="answer-shape">◆</span><span class="answer-label"></span></button>
+        <button class="answer answer-2"><span class="answer-shape">●</span><span class="answer-label"></span></button>
+        <button class="answer answer-3"><span class="answer-shape">■</span><span class="answer-label"></span></button>
+      </div>
+
+      <div class="reveal-overlay" id="reveal-overlay">
+        <div class="reveal-card">
+          <div class="reveal-verdict" id="reveal-verdict"></div>
+          <div class="reveal-points" id="reveal-points"></div>
+          <div class="reveal-fact" id="reveal-fact"></div>
+          <button class="btn btn-primary btn-big" data-action="next-question">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="screen-results" class="screen">
+      <div class="results-card">
+        <div class="results-trophy" id="results-trophy">🏆</div>
+        <h2 id="results-headline">Quiz Complete!</h2>
+        <div class="results-score" id="results-score">0</div>
+        <div class="results-stats" id="results-stats"></div>
+        <div class="results-medal" id="results-medal"></div>
+        <div class="lobby-buttons">
+          <button class="btn btn-primary btn-big" data-action="replay">Play Again 🔁</button>
+          <button class="btn btn-secondary" data-action="show-quizzes">More Quizzes</button>
+          <button class="btn btn-ghost" data-action="go-home">Home</button>
+        </div>
+      </div>
+      <canvas id="confetti-canvas"></canvas>
+    </section>
+
+    <!-- ============ HIGH SCORES ============ -->
+    <section id="screen-scores" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-back" data-action="go-home">← Back</button>
+        <h2>🏆 High Scores</h2>
+      </header>
+      <div id="scores-list" class="scores-list"></div>
+    </section>
+
+    <!-- ============ QUIZ BUILDER ============ -->
+    <section id="screen-builder" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-back" data-action="go-home">← Back</button>
+        <h2>✏ Quiz Builder</h2>
+      </header>
+      <div class="builder-body">
+        <div class="builder-field">
+          <label for="builder-title">Quiz title</label>
+          <input id="builder-title" type="text" maxlength="48" placeholder="e.g. Spanish Verbs 101" />
+        </div>
+        <div class="builder-field">
+          <label for="builder-emoji">Emoji icon</label>
+          <input id="builder-emoji" type="text" maxlength="4" placeholder="📚" />
+        </div>
+        <div id="builder-questions"></div>
+        <button class="btn btn-secondary" data-action="add-question">+ Add Question</button>
+        <button class="btn btn-primary btn-big" data-action="save-quiz">💾 Save Quiz</button>
+        <p class="builder-hint">Saved quizzes live in your browser and appear in “Pick a Quiz”.</p>
+      </div>
+    </section>
+
+  </div>
+  <script src="quizzes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
